@@ -1,7 +1,7 @@
 process.env.TZ = process.env.TZ || 'America/Caracas'
 import 'dotenv/config'
 import express, { Request, Response } from "express";
-import cors from 'cors'
+import cors, { CorsOptions } from "cors";
 import morgan from "morgan";
 import { sequelize } from './models'
 import routes from './routes'
@@ -11,11 +11,35 @@ const app = express()
 const PORT = process.env.PORT || 4000
 
 // ── Middlewares globales ──────────────────────────────────
-app.use(cors({
+/* app.use(cors({
   origin: process.env.FRONTEND_URL || 'http://localhost:5173',
   methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
-}))
+})) */
+const parseCorsOrigins = (value?: string): string[] => {
+  if (!value) return [];
+  return value
+    .split(",")
+    .map((o) => o.trim())
+    .filter(Boolean);
+};
+
+const allowedOrigins = parseCorsOrigins(process.env.FRONTEND_URL);
+const corsOptions: CorsOptions = {
+  origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
+    if (!origin) return callback(null, true); // Permitir requests sin origin (Postman, curl, health checks) 
+    const isLocalhost = // Permitir localhost en dev  
+      origin.startsWith("http://localhost:") ||
+      origin.startsWith("http://127.0.0.1:");
+    const isAllowed = allowedOrigins.includes(origin); // Permitir dominios configurados
+    if (isLocalhost || isAllowed) return callback(null, true);
+    return callback(new Error(`CORS blocked for origin: ${origin}`));
+  },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+};
+
+app.use(cors(corsOptions));
 
 app.use(morgan("dev"));
 app.use(express.json())
@@ -25,7 +49,7 @@ app.use(express.urlencoded({ extended: true }))
 app.use('/api', routes)
 
 // ── Health check ──────────────────────────────────────────
-app.get("/health", (_req: Request, res: Response) => {
+app.get("/", (_req: Request, res: Response) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() })
 });
 
