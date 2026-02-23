@@ -1,0 +1,39 @@
+.filters-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-group { display: flex; flex-direction: column; gap: 6px; }
+.filter-search { flex: 1; min-width: 180px; }
+.filter-btn { align-self: flex-end; }
+
+.table-toolbar {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.table-count { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+
+.cell-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+.action-buttons { display: flex; gap: 8px; align-items: center; }
+
+/* Status modal */
+.status-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.status-option-btn {
+  border: none;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 8px 16px;
+  transition: opacity var(--transition), transform var(--transition);
+  font-family: inherit;
+}
+.status-option-btn:hover { opacity: 0.8; transform: scale(1.03); }

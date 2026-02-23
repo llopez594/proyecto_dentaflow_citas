@@ -1,0 +1,146 @@
+.dash-date {
+  font-size: 0.82rem;
+  text-transform: capitalize;
+  color: var(--primary);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.metric-card {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 4px solid transparent;
+}
+
+.metric-icon {
+  font-size: 1.5rem;
+}
+
+.metric-value {
+  font-size: 2rem;
+  font-family: 'Playfair Display', serif;
+  line-height: 1;
+  color: var(--text);
+}
+
+.metric-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.metric-blue {
+  border-left-color: var(--status-scheduled);
+}
+
+.metric-purple {
+  border-left-color: var(--status-checked_in);
+}
+
+.metric-amber {
+  border-left-color: var(--status-in_service);
+}
+
+.metric-green {
+  border-left-color: var(--status-completed);
+}
+
+.dash-section {
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.dash-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dash-section-header h3 {
+  font-size: 1rem;
+}
+
+.dash-section .table-wrap {
+  padding: 0;
+}
+
+.dash-section table {
+  border: none;
+}
+
+.empty-state {
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.empty-sub {
+  font-size: 0.82rem;
+  margin-top: 4px;
+}
+
+.quick-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.quick-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.quick-link:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.quick-link>span {
+  font-size: 1.8rem;
+}
+
+.quick-link strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.quick-link p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+@media (max-width: 1000px) {
+  .metrics-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .quick-links {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .quick-links {
+    grid-template-columns: 1fr;
+  }
+}

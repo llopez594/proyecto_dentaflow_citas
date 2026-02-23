@@ -1,0 +1,152 @@
+.queue-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.queue-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.queue-col-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.queue-count {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.in-service-header {
+  background: var(--status-in_service-bg);
+  color: var(--status-in_service);
+}
+
+.in-service-header .queue-count {
+  background: var(--status-in_service);
+  color: white;
+}
+
+.waiting-header {
+  background: var(--status-checked_in-bg);
+  color: var(--status-checked_in);
+}
+
+.waiting-header .queue-count {
+  background: var(--status-checked_in);
+  color: white;
+}
+
+.scheduled-header {
+  background: var(--status-scheduled-bg);
+  color: var(--status-scheduled);
+}
+
+.scheduled-header .queue-count {
+  background: var(--status-scheduled);
+  color: white;
+}
+
+.queue-empty {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-dark);
+}
+
+.queue-card {
+  padding: 16px;
+}
+
+.qcard-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  gap: 8px;
+}
+
+.qcard-name {
+  display: block;
+  font-size: 0.92rem;
+  margin-bottom: 2px;
+}
+
+.qcard-service {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.qcard-time {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.qcard-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.queue-card.compact .qcard-top {
+  margin-bottom: 10px;
+}
+
+.qcard-compact-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.queue-refresh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.refresh-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1000px) {
+  .queue-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .queue-column:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .queue-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .queue-column:last-child {
+    display: flex;
+  }
+}
