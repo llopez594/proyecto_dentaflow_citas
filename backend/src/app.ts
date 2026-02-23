@@ -1,13 +1,14 @@
 process.env.TZ = process.env.TZ || 'America/Caracas'
 import 'dotenv/config'
-import express from 'express'
+import express, { Request, Response } from "express";
 import cors from 'cors'
+import morgan from "morgan";
 import { sequelize } from './models'
 import routes from './routes'
 import { errorHandler, notFound } from './middlewares/error.middleware'
 
 const app = express()
-const PORT = process.env.PORT || 3000
+const PORT = process.env.PORT || 4000
 
 // ── Middlewares globales ──────────────────────────────────
 app.use(cors({
@@ -16,6 +17,7 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization'],
 }))
 
+app.use(morgan("dev"));
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
@@ -23,9 +25,9 @@ app.use(express.urlencoded({ extended: true }))
 app.use('/api', routes)
 
 // ── Health check ──────────────────────────────────────────
-app.get('/health', (_req, res) => {
+app.get("/health", (_req: Request, res: Response) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() })
-})
+});
 
 // ── 404 y Error handler ───────────────────────────────────
 app.use(notFound)
@@ -45,7 +47,7 @@ async function main() {
     }
 
     app.listen(PORT, () => {
-      console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`)
+      console.log(`🚀 Servidor corriendo en el puerto ${PORT}`)
       console.log(`📋 Ambiente: ${process.env.NODE_ENV || 'development'}`)
     })
   } catch (err) {
